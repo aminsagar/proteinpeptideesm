@@ -1,0 +1,15 @@
+ESM2 motif discovery review (motif_discovery_protein_peptide_esm2.py)
+
+- Critical – TrainingArguments uses wrong fields and invalid eval batch size (lines 430-441): `eval_strategy` is not a valid TrainingArguments parameter and `per_device_eval_batch_size` is set to None when validation is off. Trainer construction will raise before training starts. Use `evaluation_strategy` and always pass an int (e.g., mirror train batch size).
+
+- Critical – CUDA-only code path (e.g., lines 411, 762, 912): models and tensors are force-moved to `cuda()` with no availability check. On a CPU-only machine or if CUDA is not visible, the script crashes before any work is done. Respect `torch.cuda.is_available()` and allow a cpu device path.
+
+- High – Protein epitope attention mixes protein and peptide sources (lines 948-967): protein attention is computed by summing all rows of the self-attention matrix, which includes protein→protein and protein→peptide attention. This inflates “attention to protein residues” and is not the stated peptide→protein cross-attention. Restrict the row slice to peptide tokens (rows after the separator) before summing columns.
+
+- High – Motif-to-protein aggregation never runs (lines 1013-1018): aggregation looks for `assigned_sequence_indices`, but motifs produced by discovery/consolidation carry `indices` (and later `scan_indices`). Because the key is wrong, every motif is treated as having no sequences, so motif_protein_attention stays empty and epitope prediction/visualization is skipped. Use the actual index field (prefer `scan_indices` if present, else `indices`).
+
+- High – Motif assignment crashes on non-AC…C…CA peptides (lines 2494-2508): `_get_loop_lengths` raises for any sequence that doesn’t match the scaffold, but `assign_all_motifs_to_sequences` calls it without protection. Real phage CSVs often contain noisy or truncated rows; one bad sequence will abort the entire pipeline. Guard with try/except and mark invalid/unknown loop lengths instead of raising.
+
+Notes / follow-ups:
+- Validation logging at line 539 assumes val_losses is non-empty; if eval loss is never logged the format specifier will throw.
+- Large debug prints in `_build_length_stratified_pssms` (around 1720+) can flood logs for real datasets.

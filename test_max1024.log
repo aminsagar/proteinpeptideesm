@@ -1,0 +1,96 @@
+2025-12-11 04:49:52,723 - INFO - ============================================================
+2025-12-11 04:49:52,723 - INFO - PROTEIN-PEPTIDE ESM2 MOTIF DISCOVERY
+2025-12-11 04:49:52,723 - INFO - Phage Display Epitope Mapping
+2025-12-11 04:49:52,723 - INFO - ============================================================
+2025-12-11 04:49:53,092 - INFO - Initialized with ESM2 model: facebook/esm2_t6_8M_UR50D
+2025-12-11 04:49:53,092 - INFO - Max sequence length: 1024
+2025-12-11 04:49:53,092 - INFO - Loading target protein from: target_protein.fasta
+Loading protein sequence from target_protein.fasta
+Loaded protein sequence: 855 amino acids
+Preview: MGSDRARKGGGGPKDFGAGLKYNSRHEKVNGLEEGVEFLPVNNVKKVEKH...
+2025-12-11 04:49:53,092 - INFO - Loading peptide sequences from: simple_test_dataset.csv
+Loading peptide sequences from simple_test_dataset.csv, column: sequence
+✅ Successfully loaded 250 peptide sequences
+📊 Sequence length range: 9 - 16
+🏋️ Fine-tuning 1 ESM2 models (facebook/esm2_t6_8M_UR50D)...
+2025-12-11 04:49:53,096 - INFO - 🏋️ Fine-tuning 1 ESM2 models (facebook/esm2_t6_8M_UR50D)...
+🧬 Using standard ESM2 masked language modeling
+2025-12-11 04:49:53,096 - INFO - 🧬 Using standard ESM2 masked language modeling
+2025-12-11 04:49:53,096 - INFO - Training parameters: epochs=1, models=1, batch_size=8
+2025-12-11 04:49:53,096 - INFO - Dataset size: 250 peptide sequences
+2025-12-11 04:49:53,096 - INFO - Protein length: 855 aa
+2025-12-11 04:49:53,096 - INFO - 📊 Validation DISABLED: Training on full dataset
+2025-12-11 04:49:53,096 - INFO - 📊 Preparing protein-peptide concatenated dataset...
+2025-12-11 04:49:53,096 - INFO -    Protein length: 855 aa
+2025-12-11 04:49:53,096 - INFO -    Number of peptides: 250
+2025-12-11 04:49:53,097 - INFO -    Example concatenated sequence: MGSDRARKGGGGPKDFGAGLKYNSRHEKVNGLEEGVEFLPVNNVKKVEKHGPGRWVVLAAVLIGLLLVLLGIGFLVWHLQYRDVRVQKVFNGYMRITNEN...
+2025-12-11 04:49:53,827 - INFO - ✅ Dataset prepared with 250 protein-peptide pairs
+Training model 1/1
+2025-12-11 04:49:53,828 - INFO - Training model 1/1
+2025-12-11 04:49:54,434 - INFO - Loaded pretrained facebook/esm2_t6_8M_UR50D
+2025-12-11 04:49:54,434 - INFO - Using standard MLM data collator
+2025-12-11 04:49:54,489 - INFO - Starting training for model 1
+  0%|          | 0/32 [00:00<?, ?it/s]  3%|▎         | 1/32 [00:01<00:45,  1.48s/it]  6%|▋         | 2/32 [00:01<00:24,  1.23it/s]  9%|▉         | 3/32 [00:02<00:17,  1.67it/s] 12%|█▎        | 4/32 [00:02<00:13,  2.01it/s] 16%|█▌        | 5/32 [00:02<00:11,  2.26it/s] 19%|█▉        | 6/32 [00:03<00:10,  2.44it/s] 22%|██▏       | 7/32 [00:03<00:09,  2.58it/s] 25%|██▌       | 8/32 [00:03<00:08,  2.68it/s] 28%|██▊       | 9/32 [00:04<00:08,  2.73it/s] 31%|███▏      | 10/32 [00:04<00:07,  2.76it/s] 34%|███▍      | 11/32 [00:04<00:07,  2.79it/s] 38%|███▊      | 12/32 [00:05<00:07,  2.83it/s] 41%|████      | 13/32 [00:05<00:06,  2.85it/s] 44%|████▍     | 14/32 [00:05<00:06,  2.86it/s] 47%|████▋     | 15/32 [00:06<00:05,  2.87it/s] 50%|█████     | 16/32 [00:06<00:05,  2.88it/s] 53%|█████▎    | 17/32 [00:07<00:05,  2.89it/s] 56%|█████▋    | 18/32 [00:07<00:04,  2.90it/s] 59%|█████▉    | 19/32 [00:07<00:04,  2.91it/s] 62%|██████▎   | 20/32 [00:08<00:04,  2.91it/s] 66%|██████▌   | 21/32 [00:08<00:03,  2.91it/s] 69%|██████▉   | 22/32 [00:08<00:03,  2.92it/s] 72%|███████▏  | 23/32 [00:09<00:03,  2.91it/s] 75%|███████▌  | 24/32 [00:09<00:02,  2.91it/s] 78%|███████▊  | 25/32 [00:09<00:02,  2.92it/s] 81%|████████▏ | 26/32 [00:10<00:02,  2.92it/s] 84%|████████▍ | 27/32 [00:10<00:01,  2.93it/s] 88%|████████▊ | 28/32 [00:10<00:01,  2.93it/s] 91%|█████████ | 29/32 [00:11<00:01,  2.92it/s] 94%|█████████▍| 30/32 [00:11<00:00,  2.91it/s] 97%|█████████▋| 31/32 [00:11<00:00,  2.99it/s]                                               100%|██████████| 32/32 [00:11<00:00,  2.99it/s]100%|██████████| 32/32 [00:11<00:00,  2.70it/s]
+{'train_runtime': 11.858, 'train_samples_per_second': 21.083, 'train_steps_per_second': 2.699, 'train_loss': 1.7608181238174438, 'epoch': 1.0}
+2025-12-11 04:50:06,582 - INFO - Completed training for model 1
+✅ Model training complete!
+2025-12-11 04:50:06,582 - INFO - ✅ Model training complete!
+🔍 Extracting self-attention weights with batch size 64...
+2025-12-11 04:50:06,582 - INFO - 🔍 Extracting self-attention weights with batch size 64...
+2025-12-11 04:50:06,582 - INFO - Processing batch 1/4
+Traceback (most recent call last):
+  File "/home/amin/Projects/Motif_Discovery/protein_peptide_esm2_test/motif_discovery_protein_peptide_esm2.py", line 3967, in <module>
+    main()
+  File "/home/amin/Projects/Motif_Discovery/protein_peptide_esm2_test/motif_discovery_protein_peptide_esm2.py", line 3802, in main
+    attention_vectors = discovery.extract_attention_weights(peptide_sequences)
+  File "/home/amin/Projects/Motif_Discovery/protein_peptide_esm2_test/motif_discovery_protein_peptide_esm2.py", line 768, in extract_attention_weights
+    outputs = model(input_ids_batch,
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/utils/generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 823, in forward
+    outputs = self.esm(
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 748, in forward
+    encoder_outputs = self.encoder(
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/utils/generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 556, in forward
+    hidden_states = layer_module(
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 503, in forward
+    attention_output = self.attention(
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 442, in forward
+    attn_output, _ = self.self(
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/utils/generic.py", line 1031, in wrapped_forward
+    output = orig_forward(*args, **kwargs)
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 377, in forward
+    attn_output, attn_weights = attention_interface(
+  File "/home/amin/miniconda3/envs/protein_peptide_esm2/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 266, in eager_attention_forward
+    attn_weights = torch.matmul(query, key.transpose(2, 3)) * scaling
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.64 GiB. GPU 0 has a total capacity of 6.00 GiB of which 0 bytes is free. Of the allocated memory 18.66 GiB is allocated by PyTorch, and 37.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,2116 @@
+2025-12-11 04:55:00,362 - INFO - ============================================================
+2025-12-11 04:55:00,362 - INFO - PROTEIN-PEPTIDE ESM2 MOTIF DISCOVERY
+2025-12-11 04:55:00,362 - INFO - Phage Display Epitope Mapping
+2025-12-11 04:55:00,362 - INFO - ============================================================
+2025-12-11 04:55:01,404 - INFO - Initialized with ESM2 model: facebook/esm2_t6_8M_UR50D
+2025-12-11 04:55:01,404 - INFO - Max sequence length: 512
+2025-12-11 04:55:01,404 - INFO - Loading target protein from: target_protein.fasta
+Loading protein sequence from target_protein.fasta
+Truncating protein from 855 to 300 amino acids for testing
+Loaded protein sequence: 300 amino acids
+Preview: MGSDRARKGGGGPKDFGAGLKYNSRHEKVNGLEEGVEFLPVNNVKKVEKH...
+2025-12-11 04:55:01,404 - INFO - Loading peptide sequences from: simple_test_dataset.csv
+Loading peptide sequences from simple_test_dataset.csv, column: sequence
+✅ Successfully loaded 250 peptide sequences
+📊 Sequence length range: 9 - 16
+🏋️ Fine-tuning 1 ESM2 models (facebook/esm2_t6_8M_UR50D)...
+2025-12-11 04:55:01,408 - INFO - 🏋️ Fine-tuning 1 ESM2 models (facebook/esm2_t6_8M_UR50D)...
+🧬 Using standard ESM2 masked language modeling
+2025-12-11 04:55:01,408 - INFO - 🧬 Using standard ESM2 masked language modeling
+2025-12-11 04:55:01,408 - INFO - Training parameters: epochs=1, models=1, batch_size=8
+2025-12-11 04:55:01,408 - INFO - Dataset size: 250 peptide sequences
+2025-12-11 04:55:01,408 - INFO - Protein length: 300 aa
+2025-12-11 04:55:01,408 - INFO - 📊 Validation DISABLED: Training on full dataset
+2025-12-11 04:55:01,408 - INFO - 📊 Preparing protein-peptide concatenated dataset...
+2025-12-11 04:55:01,408 - INFO -    Protein length: 300 aa
+2025-12-11 04:55:01,408 - INFO -    Number of peptides: 250
+2025-12-11 04:55:01,409 - INFO -    Example concatenated sequence: MGSDRARKGGGGPKDFGAGLKYNSRHEKVNGLEEGVEFLPVNNVKKVEKHGPGRWVVLAAVLIGLLLVLLGIGFLVWHLQYRDVRVQKVFNGYMRITNEN...
+2025-12-11 04:55:01,687 - INFO - ✅ Dataset prepared with 250 protein-peptide pairs
+Training model 1/1
+2025-12-11 04:55:01,687 - INFO - Training model 1/1
+2025-12-11 04:55:02,323 - INFO - Loaded pretrained facebook/esm2_t6_8M_UR50D
+2025-12-11 04:55:02,323 - INFO - Using standard MLM data collator
+2025-12-11 04:55:02,381 - INFO - Starting training for model 1
+  0%|          | 0/32 [00:00<?, ?it/s]  3%|▎         | 1/32 [00:01<00:38,  1.24s/it]  9%|▉         | 3/32 [00:01<00:11,  2.53it/s] 16%|█▌        | 5/32 [00:01<00:06,  4.18it/s] 22%|██▏       | 7/32 [00:01<00:04,  5.69it/s] 28%|██▊       | 9/32 [00:01<00:03,  7.01it/s] 34%|███▍      | 11/32 [00:02<00:02,  7.90it/s] 41%|████      | 13/32 [00:02<00:02,  8.72it/s] 47%|████▋     | 15/32 [00:02<00:01,  9.40it/s] 53%|█████▎    | 17/32 [00:02<00:01,  9.94it/s] 59%|█████▉    | 19/32 [00:02<00:01, 10.28it/s] 66%|██████▌   | 21/32 [00:03<00:01, 10.38it/s] 72%|███████▏  | 23/32 [00:03<00:00, 10.74it/s] 78%|███████▊  | 25/32 [00:03<00:00, 10.93it/s] 84%|████████▍ | 27/32 [00:03<00:00, 11.09it/s] 91%|█████████ | 29/32 [00:03<00:00, 11.19it/s] 97%|█████████▋| 31/32 [00:03<00:00, 11.34it/s]                                               100%|██████████| 32/32 [00:04<00:00, 11.34it/s]100%|██████████| 32/32 [00:04<00:00,  8.00it/s]
+{'train_runtime': 4.0025, 'train_samples_per_second': 62.461, 'train_steps_per_second': 7.995, 'train_loss': 2.2298269271850586, 'epoch': 1.0}
+2025-12-11 04:55:06,616 - INFO - Completed training for model 1
+✅ Model training complete!
+2025-12-11 04:55:06,616 - INFO - ✅ Model training complete!
+🔍 Extracting self-attention weights with batch size 64...
+2025-12-11 04:55:06,617 - INFO - 🔍 Extracting self-attention weights with batch size 64...
+2025-12-11 04:55:06,617 - INFO - Processing batch 1/4
+2025-12-11 04:55:06,938 - INFO - DEBUG first sequence:
+2025-12-11 04:55:06,938 - INFO -   Peptide: ACLNKRGDGKCKIGCA
+2025-12-11 04:55:06,938 - INFO -   Peptide length: 16
+2025-12-11 04:55:06,938 - INFO -   EOS positions: [301, 318]
+2025-12-11 04:55:06,938 - INFO -   Valid length (attention mask): 319
+2025-12-11 04:55:06,938 - INFO -   Input IDs shape: torch.Size([319])
+2025-12-11 04:55:06,938 - INFO -   Attention shape: torch.Size([319, 319])
+2025-12-11 04:55:06,939 - INFO -   Peptide range: [302, 318)
+2025-12-11 04:55:06,939 - INFO -   Column sum shape: torch.Size([319])
+2025-12-11 04:55:06,985 - INFO -   Column sum range: 0.670996 to 4.144507
+2025-12-11 04:55:07,087 - INFO -   Peptide attention slice: tensor([0.6710, 1.2810, 0.7734, 0.8219, 0.8167, 0.7959, 0.6959, 0.7453, 0.7709,
+        0.7403, 1.1019, 0.8011, 0.8817, 0.6724, 0.9520, 0.6842],
+       device='cuda:0')
+2025-12-11 04:55:12,568 - INFO - Attention extraction complete. Shape: (250, 510)
+2025-12-11 04:55:12,568 - INFO - Attention range: 0.000000 to 2.352751
+2025-12-11 04:55:12,569 - INFO - Attention mean: 0.025577, std: 0.150666
+2025-12-11 04:55:12,569 - INFO - 
+============================================================
+2025-12-11 04:55:12,569 - INFO - PROCESSING PERCENTILE 65
+2025-12-11 04:55:12,569 - INFO - ============================================================
+2025-12-11 04:55:12,570 - INFO - 🔄 Discovering position-independent motifs with 65th percentile threshold
+2025-12-11 04:55:12,593 - INFO - Initial fixed-position patterns: 158
+2025-12-11 04:55:12,595 - INFO - After core motif grouping: 152
+2025-12-11 04:55:12,595 - INFO - Core motif examples:
+2025-12-11 04:55:12,595 - INFO -   NK[7]I: 1 sequences from patterns: xxxNKxxxxxxxIxxx(1)
+2025-12-11 04:55:12,595 - INFO -   W[1]W: 42 sequences from patterns: xxxxWxWxxxxxxxx(38), xxxxxxWxWxxxxxx(1), xxWxWxxxxxxxxxx(2)
+2025-12-11 04:55:12,595 - INFO -   F[5]M[2]E: 1 sequences from patterns: xxFxxxxxMxxExxxx(1)
+2025-12-11 04:55:12,595 - INFO -   WI: 1 sequences from patterns: xxxxxxxxWIxxx(1)
+2025-12-11 04:55:12,595 - INFO -   YL[6]Q: 1 sequences from patterns: xxxYLxxxxxxQxxxx(1)
+2025-12-11 04:55:12,596 - INFO -   Consolidating motifs...
+2025-12-11 04:55:12,597 - INFO - Consolidated 3 motifs into 3 (merged 0 children)
+2025-12-11 04:55:12,597 - INFO - Exporting sequences for 3 motifs to test_output_minimal/p65/motif_sequences
+2025-12-11 04:55:12,597 - INFO - Exported sequences to 15 files
+2025-12-11 04:55:12,598 - INFO - Exported 56 sequences with motifs to test_output_minimal/p65/sequences_with_motifs_position_independent_p65_consolidated.csv
+2025-12-11 04:55:12,598 - INFO -   Building length-stratified PSSMs from assignments...
+2025-12-11 04:55:12,598 - INFO - Building PSSMs from motif assignments for 3 motifs...
+2025-12-11 04:55:12,598 - INFO - Processing motif W[1]W with 42 sequences
+2025-12-11 04:55:12,599 - INFO - Found 2 different loop length combinations:
+2025-12-11 04:55:12,599 - INFO -   8x2: 41 sequences
+2025-12-11 04:55:12,599 - INFO -   5x4: 1 sequences
+DEBUG: Processing length combination: 8x2
+DEBUG: Number of sequences in group: 41
+DEBUG: Expected sequence length: 15
+DEBUG: PSSM matrix shape: (15, 20)
+DEBUG: First few sequence lengths: [15, 15, 15, 15, 15]
+DEBUG: Processing sequence of length 15: 'ACGHWYWDEYCFMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=G, seq_length=15
+DEBUG: pos=3, aa=H, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=D, seq_length=15
+DEBUG: pos=8, aa=E, seq_length=15
+DEBUG: pos=9, aa=Y, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=F, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACQEWYWRQRCEFCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Q, seq_length=15
+DEBUG: pos=3, aa=E, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=R, seq_length=15
+DEBUG: pos=8, aa=Q, seq_length=15
+DEBUG: pos=9, aa=R, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=E, seq_length=15
+DEBUG: pos=12, aa=F, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACLSWYWPFLCTRCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=L, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=P, seq_length=15
+DEBUG: pos=8, aa=F, seq_length=15
+DEBUG: pos=9, aa=L, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=T, seq_length=15
+DEBUG: pos=12, aa=R, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACENWYWIPECMLCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=E, seq_length=15
+DEBUG: pos=3, aa=N, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=I, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=E, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=M, seq_length=15
+DEBUG: pos=12, aa=L, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACAYWYWLTHCRMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=A, seq_length=15
+DEBUG: pos=3, aa=Y, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=L, seq_length=15
+DEBUG: pos=8, aa=T, seq_length=15
+DEBUG: pos=9, aa=H, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=R, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACGSWYWHSTCQRCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=G, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=H, seq_length=15
+DEBUG: pos=8, aa=S, seq_length=15
+DEBUG: pos=9, aa=T, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=R, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACRHWYWKHDCHYCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=R, seq_length=15
+DEBUG: pos=3, aa=H, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=K, seq_length=15
+DEBUG: pos=8, aa=H, seq_length=15
+DEBUG: pos=9, aa=D, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=H, seq_length=15
+DEBUG: pos=12, aa=Y, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACEGWYWKNQCPPCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=E, seq_length=15
+DEBUG: pos=3, aa=G, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=K, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=P, seq_length=15
+DEBUG: pos=12, aa=P, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACAKWYWEVKCPNCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=A, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=E, seq_length=15
+DEBUG: pos=8, aa=V, seq_length=15
+DEBUG: pos=9, aa=K, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=P, seq_length=15
+DEBUG: pos=12, aa=N, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACIHWYWLGWCTNCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=I, seq_length=15
+DEBUG: pos=3, aa=H, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=L, seq_length=15
+DEBUG: pos=8, aa=G, seq_length=15
+DEBUG: pos=9, aa=W, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=T, seq_length=15
+DEBUG: pos=12, aa=N, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACTKWYWYSLCQQCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=T, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Y, seq_length=15
+DEBUG: pos=8, aa=S, seq_length=15
+DEBUG: pos=9, aa=L, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=Q, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACKTWYWMNNCEYCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=K, seq_length=15
+DEBUG: pos=3, aa=T, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=M, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=N, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=E, seq_length=15
+DEBUG: pos=12, aa=Y, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACDLWYWQHRCHVCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=D, seq_length=15
+DEBUG: pos=3, aa=L, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Q, seq_length=15
+DEBUG: pos=8, aa=H, seq_length=15
+DEBUG: pos=9, aa=R, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=H, seq_length=15
+DEBUG: pos=12, aa=V, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACYRWYWLRSCSNCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Y, seq_length=15
+DEBUG: pos=3, aa=R, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=L, seq_length=15
+DEBUG: pos=8, aa=R, seq_length=15
+DEBUG: pos=9, aa=S, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=S, seq_length=15
+DEBUG: pos=12, aa=N, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACVHWYWPRPCMRCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=V, seq_length=15
+DEBUG: pos=3, aa=H, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=P, seq_length=15
+DEBUG: pos=8, aa=R, seq_length=15
+DEBUG: pos=9, aa=P, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=M, seq_length=15
+DEBUG: pos=12, aa=R, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACMEWYWQPPCIPCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=M, seq_length=15
+DEBUG: pos=3, aa=E, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Q, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=P, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=I, seq_length=15
+DEBUG: pos=12, aa=P, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACAFWYWNIACHQCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=A, seq_length=15
+DEBUG: pos=3, aa=F, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=N, seq_length=15
+DEBUG: pos=8, aa=I, seq_length=15
+DEBUG: pos=9, aa=A, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=H, seq_length=15
+DEBUG: pos=12, aa=Q, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACWLWYWWKICIDCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=W, seq_length=15
+DEBUG: pos=3, aa=L, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=W, seq_length=15
+DEBUG: pos=8, aa=K, seq_length=15
+DEBUG: pos=9, aa=I, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=I, seq_length=15
+DEBUG: pos=12, aa=D, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACVKWYWYNVCDVCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=V, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Y, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=V, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=D, seq_length=15
+DEBUG: pos=12, aa=V, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACVRWYWHGWCQDCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=V, seq_length=15
+DEBUG: pos=3, aa=R, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=H, seq_length=15
+DEBUG: pos=8, aa=G, seq_length=15
+DEBUG: pos=9, aa=W, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=D, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACNKWYWSDQCLPCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=N, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=S, seq_length=15
+DEBUG: pos=8, aa=D, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=L, seq_length=15
+DEBUG: pos=12, aa=P, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACPSWYWFGRCFGCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=P, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=F, seq_length=15
+DEBUG: pos=8, aa=G, seq_length=15
+DEBUG: pos=9, aa=R, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=F, seq_length=15
+DEBUG: pos=12, aa=G, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACAYWYWWTECRWCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=A, seq_length=15
+DEBUG: pos=3, aa=Y, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=W, seq_length=15
+DEBUG: pos=8, aa=T, seq_length=15
+DEBUG: pos=9, aa=E, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=R, seq_length=15
+DEBUG: pos=12, aa=W, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACQYWYWWEFCHYCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Q, seq_length=15
+DEBUG: pos=3, aa=Y, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=W, seq_length=15
+DEBUG: pos=8, aa=E, seq_length=15
+DEBUG: pos=9, aa=F, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=H, seq_length=15
+DEBUG: pos=12, aa=Y, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACMTWYWIRHCVKCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=M, seq_length=15
+DEBUG: pos=3, aa=T, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=I, seq_length=15
+DEBUG: pos=8, aa=R, seq_length=15
+DEBUG: pos=9, aa=H, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=V, seq_length=15
+DEBUG: pos=12, aa=K, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACRNWYWKEVCNSCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=R, seq_length=15
+DEBUG: pos=3, aa=N, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=K, seq_length=15
+DEBUG: pos=8, aa=E, seq_length=15
+DEBUG: pos=9, aa=V, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=N, seq_length=15
+DEBUG: pos=12, aa=S, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACHAWYWWDQCTGCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=H, seq_length=15
+DEBUG: pos=3, aa=A, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=W, seq_length=15
+DEBUG: pos=8, aa=D, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=T, seq_length=15
+DEBUG: pos=12, aa=G, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACFSWYWLMECRECA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=F, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=L, seq_length=15
+DEBUG: pos=8, aa=M, seq_length=15
+DEBUG: pos=9, aa=E, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=R, seq_length=15
+DEBUG: pos=12, aa=E, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACYSWYWMFYCIKCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Y, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=M, seq_length=15
+DEBUG: pos=8, aa=F, seq_length=15
+DEBUG: pos=9, aa=Y, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=I, seq_length=15
+DEBUG: pos=12, aa=K, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACKQWYWPSDCMSCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=K, seq_length=15
+DEBUG: pos=3, aa=Q, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=P, seq_length=15
+DEBUG: pos=8, aa=S, seq_length=15
+DEBUG: pos=9, aa=D, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=M, seq_length=15
+DEBUG: pos=12, aa=S, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACHMWYWDPLCQFCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=H, seq_length=15
+DEBUG: pos=3, aa=M, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=D, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=L, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=F, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACVFWYWTPICPVCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=V, seq_length=15
+DEBUG: pos=3, aa=F, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=T, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=I, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=P, seq_length=15
+DEBUG: pos=12, aa=V, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACVWWYWAPFCKECA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=V, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=A, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=F, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=K, seq_length=15
+DEBUG: pos=12, aa=E, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACNSWYWKSKCAGCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=N, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=K, seq_length=15
+DEBUG: pos=8, aa=S, seq_length=15
+DEBUG: pos=9, aa=K, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=A, seq_length=15
+DEBUG: pos=12, aa=G, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACHKWYWQPACYKCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=H, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Q, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=A, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Y, seq_length=15
+DEBUG: pos=12, aa=K, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACASWYWSNICDVCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=A, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=S, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=I, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=D, seq_length=15
+DEBUG: pos=12, aa=V, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACYNWYWNNKCEMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Y, seq_length=15
+DEBUG: pos=3, aa=N, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=N, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=K, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=E, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACSGWYWPEQCNDCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=S, seq_length=15
+DEBUG: pos=3, aa=G, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=P, seq_length=15
+DEBUG: pos=8, aa=E, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=N, seq_length=15
+DEBUG: pos=12, aa=D, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACLKWYWEWICQKCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=L, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=E, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=I, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=K, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACWTWYWESNCWWCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=W, seq_length=15
+DEBUG: pos=3, aa=T, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=E, seq_length=15
+DEBUG: pos=8, aa=S, seq_length=15
+DEBUG: pos=9, aa=N, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=W, seq_length=15
+DEBUG: pos=12, aa=W, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACWMWYWTPKCVHCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=W, seq_length=15
+DEBUG: pos=3, aa=M, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=T, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=K, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=V, seq_length=15
+DEBUG: pos=12, aa=H, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+2025-12-11 04:55:12,601 - INFO - Skipping 5x4: only 1 sequences (need 5)
+2025-12-11 04:55:12,601 - INFO - Built 1 length-stratified PSSMs
+2025-12-11 04:55:13,101 - INFO - Created logo plot: W1W_8x2_logo.png
+2025-12-11 04:55:14,713 - INFO - Created detailed PSSM plot: W1W_8x2_detailed_pssm.png
+2025-12-11 04:55:14,713 - INFO - Processing motif WW with 7 sequences
+2025-12-11 04:55:14,713 - INFO - Found 1 different loop length combinations:
+2025-12-11 04:55:14,714 - INFO -   8x2: 7 sequences
+DEBUG: Processing length combination: 8x2
+DEBUG: Number of sequences in group: 7
+DEBUG: Expected sequence length: 15
+DEBUG: PSSM matrix shape: (15, 20)
+DEBUG: First few sequence lengths: [15, 15, 15, 15, 15]
+DEBUG: Processing sequence of length 15: 'ACSWWYWMNVCSGCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=S, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=M, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=V, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=S, seq_length=15
+DEBUG: pos=12, aa=G, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACEWWYWPEECHHCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=E, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=P, seq_length=15
+DEBUG: pos=8, aa=E, seq_length=15
+DEBUG: pos=9, aa=E, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=H, seq_length=15
+DEBUG: pos=12, aa=H, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACPWWYWSQACEECA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=P, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=S, seq_length=15
+DEBUG: pos=8, aa=Q, seq_length=15
+DEBUG: pos=9, aa=A, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=E, seq_length=15
+DEBUG: pos=12, aa=E, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACSWWYWVHSCKMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=S, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=V, seq_length=15
+DEBUG: pos=8, aa=H, seq_length=15
+DEBUG: pos=9, aa=S, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=K, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACYWWYWWHNCTPCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Y, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=W, seq_length=15
+DEBUG: pos=8, aa=H, seq_length=15
+DEBUG: pos=9, aa=N, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=T, seq_length=15
+DEBUG: pos=12, aa=P, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACTWWYWAPGCYTCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=T, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=A, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=G, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Y, seq_length=15
+DEBUG: pos=12, aa=T, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACTWWYWYDQCRSCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=T, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Y, seq_length=15
+DEBUG: pos=8, aa=D, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=R, seq_length=15
+DEBUG: pos=12, aa=S, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+2025-12-11 04:55:14,714 - INFO - Built 1 length-stratified PSSMs
+2025-12-11 04:55:15,198 - INFO - Created logo plot: WW_8x2_logo.png
+2025-12-11 04:55:16,703 - INFO - Created detailed PSSM plot: WW_8x2_detailed_pssm.png
+2025-12-11 04:55:16,703 - INFO - Processing motif W[3]W with 7 sequences
+2025-12-11 04:55:16,703 - INFO - Found 1 different loop length combinations:
+2025-12-11 04:55:16,703 - INFO -   8x2: 7 sequences
+DEBUG: Processing length combination: 8x2
+DEBUG: Number of sequences in group: 7
+DEBUG: Expected sequence length: 15
+DEBUG: PSSM matrix shape: (15, 20)
+DEBUG: First few sequence lengths: [15, 15, 15, 15, 15]
+DEBUG: Processing sequence of length 15: 'ACLDWYWYWECFMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=L, seq_length=15
+DEBUG: pos=3, aa=D, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Y, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=E, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=F, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACRMWYWLWNCVRCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=R, seq_length=15
+DEBUG: pos=3, aa=M, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=L, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=N, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=V, seq_length=15
+DEBUG: pos=12, aa=R, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACKTWYWMWKCPACA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=K, seq_length=15
+DEBUG: pos=3, aa=T, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=M, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=K, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=P, seq_length=15
+DEBUG: pos=12, aa=A, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACWTWYWRWQCIMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=W, seq_length=15
+DEBUG: pos=3, aa=T, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=R, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=I, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACMQWYWYWRCQFCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=M, seq_length=15
+DEBUG: pos=3, aa=Q, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Y, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=R, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=F, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACLAWYWQWICTFCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=L, seq_length=15
+DEBUG: pos=3, aa=A, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Q, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=I, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=T, seq_length=15
+DEBUG: pos=12, aa=F, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACWPWYWEAVCRPCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=W, seq_length=15
+DEBUG: pos=3, aa=P, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=E, seq_length=15
+DEBUG: pos=8, aa=A, seq_length=15
+DEBUG: pos=9, aa=V, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=R, seq_length=15
+DEBUG: pos=12, aa=P, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+2025-12-11 04:55:16,704 - INFO - Built 1 length-stratified PSSMs
+2025-12-11 04:55:17,190 - INFO - Created logo plot: W3W_8x2_logo.png
+2025-12-11 04:55:18,688 - INFO - Created detailed PSSM plot: W3W_8x2_detailed_pssm.png
+2025-12-11 04:55:18,688 - INFO - PSSM building and visualization creation complete
+2025-12-11 04:55:18,688 - INFO -   Performing multi-label motif assignment...
+2025-12-11 04:55:18,688 - INFO - Scanning 250 sequences for 3 motifs...
+2025-12-11 04:55:18,693 - INFO -   Total sequences: 250
+2025-12-11 04:55:18,693 - INFO -   Assigned sequences: 106 (42.4%)
+2025-12-11 04:55:18,693 - INFO -   Unassigned sequences: 144
+2025-12-11 04:55:18,693 - INFO -   Sequences with multiple motifs: 26 (10.4%)
+2025-12-11 04:55:18,693 - INFO -   Average motifs per sequence: 0.54
+2025-12-11 04:55:18,693 - INFO -   Calculating motif co-occurrence...
+2025-12-11 04:55:18,694 - INFO - Calculating motif co-occurrence matrix (optimized)...
+2025-12-11 04:55:18,705 - INFO -   Total co-occurrences (above threshold): 32
+2025-12-11 04:55:18,705 - INFO -   Motif pairs with co-occurrence >= 2: 6
+2025-12-11 04:55:18,705 - INFO - Calculating motif association metrics (optimized)...
+2025-12-11 04:55:18,705 - INFO -   Found 3 motif pairs with co-occurrence
+2025-12-11 04:55:18,706 - INFO -   Average Jaccard similarity: 0.126
+2025-12-11 04:55:18,706 - INFO -   Top association: W[1]W <-> WW (15 shared sequences)
+2025-12-11 04:55:18,706 - INFO - Updating motif counts from assignment scan...
+2025-12-11 04:55:18,707 - INFO -   Attention-based assignments: 56
+2025-12-11 04:55:18,707 - INFO -   Scan-based assignments: 135
+2025-12-11 04:55:18,707 - INFO -   Newly discovered: 79 (141.1% increase)
+2025-12-11 04:55:18,707 - INFO -   Creating co-occurrence visualizations...
+2025-12-11 04:55:18,707 - INFO - Creating co-occurrence heatmap...
+2025-12-11 04:55:19,277 - INFO -   Saved heatmap to test_output_minimal/p65/visualizations/cooccurrence_heatmap_p65.png
+2025-12-11 04:55:19,277 - INFO - Creating co-occurrence network...
+2025-12-11 04:55:19,277 - INFO -   Filtering edges: min_weight=2, max_per_node=10
+2025-12-11 04:55:19,291 - INFO -   Added 3 nodes and 3 edges (filtered from 3)
+2025-12-11 04:55:19,291 - INFO -   Saved co-occurrence network to test_output_minimal/p65/motif_cooccurrence_network_p65.html
+2025-12-11 04:55:19,294 - INFO -   Saved multi-label assignments to test_output_minimal/p65/sequence_assignments_multilabel_p65.csv
+2025-12-11 04:55:19,295 - INFO -   Saved motif associations to test_output_minimal/p65/motif_associations_p65.csv
+2025-12-11 04:55:19,295 - INFO - Saved position-independent motifs to: test_output_minimal/p65/motifs_p65_consolidated.csv
+2025-12-11 04:55:19,295 - INFO -   Creating PSSM visualizations...
+2025-12-11 04:55:22,466 - INFO - Created logo plot comparison overview
+2025-12-11 04:55:22,466 - INFO - Created sequence logo plots for 3 motifs
+2025-12-11 04:55:24,125 - INFO - Created logo plot comparison overview
+2025-12-11 04:55:24,125 - INFO - Created length-stratified PSSM heatmaps AND logo plots for 3 motifs in test_output_minimal/p65
+2025-12-11 04:55:24,125 - INFO - 
+============================================================
+2025-12-11 04:55:24,125 - INFO - PROTEIN-ATTENTION ANALYSIS FOR PERCENTILE 65
+2025-12-11 04:55:24,125 - INFO - ============================================================
+🔍 Extracting protein-peptide cross-attention matrices...
+2025-12-11 04:55:24,125 - INFO - 🔍 Extracting protein-peptide cross-attention matrices...
+2025-12-11 04:55:24,125 - INFO - Processing batch 1/4
+2025-12-11 04:55:30,140 - INFO - Extracted 250 cross-attention matrices
+📊 Creating raw protein-peptide attention visualizations...
+2025-12-11 04:55:30,141 - INFO - 📊 Creating raw protein-peptide attention visualizations...
+2025-12-11 04:55:30,141 - INFO - Sequence 0 (ACLNKRGDGKCKIGCA): Vector size=300, shape=(300,)
+2025-12-11 04:55:30,141 - INFO - Sequence 1 (ACGHWYWDEYCFMCA): Vector size=300, shape=(300,)
+2025-12-11 04:55:30,141 - INFO - Sequence 2 (ACFAHRGDMACEQNCA): Vector size=300, shape=(300,)
+2025-12-11 04:55:30,141 - INFO - Raw protein attention statistics:
+2025-12-11 04:55:30,141 - INFO -   Shape: (250, 300)
+2025-12-11 04:55:30,141 - INFO -   Min: 0.704492
+2025-12-11 04:55:30,141 - INFO -   Max: 4.162440
+2025-12-11 04:55:30,141 - INFO -   Mean: 0.991344
+2025-12-11 04:55:30,142 - INFO -   Std: 0.278107
+2025-12-11 04:55:30,732 - INFO - Saved average attention plot: test_output_minimal/p65/protein_attention/protein_attention_average_all_peptides.png
+2025-12-11 04:55:32,084 - INFO - Saved top peptides heatmap: test_output_minimal/p65/protein_attention/protein_attention_heatmap_top_peptides.png
+2025-12-11 04:55:33,480 - INFO - Saved absolute attention heatmap: test_output_minimal/p65/protein_attention/protein_attention_heatmap_absolute.png
+2025-12-11 04:55:34,821 - INFO - Saved distribution plots: test_output_minimal/p65/protein_attention/protein_attention_distribution.png
+✅ Raw protein attention visualizations complete!
+   Average plot: protein_attention_average_all_peptides.png
+   Normalized heatmap: protein_attention_heatmap_top_peptides.png
+   Absolute heatmap: protein_attention_heatmap_absolute.png
+   Distribution: protein_attention_distribution.png
+📊 Aggregating protein attention by motif...
+2025-12-11 04:55:34,821 - INFO - 📊 Aggregating protein attention by motif...
+2025-12-11 04:55:34,821 - WARNING - No sequences assigned to motif W[1]W
+2025-12-11 04:55:34,821 - WARNING - No sequences assigned to motif WW
+2025-12-11 04:55:34,821 - WARNING - No sequences assigned to motif W[3]W
+2025-12-11 04:55:34,821 - WARNING - No motif-protein attention data for p65
+2025-12-11 04:55:34,822 - INFO -   Creating hierarchy visualizations...
+2025-12-11 04:55:34,826 - INFO - Loaded 3 unique motifs from sequences CSV
+2025-12-11 04:55:34,826 - INFO - Reconstructed hierarchy with 0 parent motifs
+[OK] Interactive parent-child network saved to test_output_minimal/p65/motif_network_interactive.html
+     Added 3 nodes and 0 edges
+2025-12-11 04:55:34,838 - INFO - Created network with 3 nodes and 0 edges
+[OK] Interactive sunburst saved to test_output_minimal/p65/motif_tree_interactive_sunburst.html
+[OK] Interactive treemap saved to test_output_minimal/p65/motif_tree_interactive_treemap.html
+2025-12-11 04:55:35,037 - INFO - Created tree visualizations with 3 motifs
+Interactive dashboard saved to test_output_minimal/p65/motif_dashboard.html
+Static summary saved to test_output_minimal/p65/motif_summary.png
+2025-12-11 04:55:36,753 - INFO - ✓ Percentile 65 complete: test_output_minimal/p65
+2025-12-11 04:55:36,753 - INFO - 
+============================================================
+2025-12-11 04:55:36,753 - INFO - PROCESSING PERCENTILE 70
+2025-12-11 04:55:36,753 - INFO - ============================================================
+2025-12-11 04:55:36,754 - INFO - 🔄 Discovering position-independent motifs with 70th percentile threshold
+2025-12-11 04:55:36,776 - INFO - Initial fixed-position patterns: 135
+2025-12-11 04:55:36,777 - INFO - After core motif grouping: 118
+2025-12-11 04:55:36,777 - INFO - Core motif examples:
+2025-12-11 04:55:36,777 - INFO -   N[8]I: 1 sequences from patterns: xxxNxxxxxxxxIxxx(1)
+2025-12-11 04:55:36,777 - INFO -   W[1]W: 41 sequences from patterns: xxxxWxWxxxxxxxx(38), xxxxxxWxWxxxxxx(1), xxWxWxxxxxxxxxx(2)
+2025-12-11 04:55:36,777 - INFO -   F[8]E: 1 sequences from patterns: xxFxxxxxxxxExxxx(1)
+2025-12-11 04:55:36,777 - INFO -   YL: 1 sequences from patterns: xxxYLxxxxxxxxxxx(1)
+2025-12-11 04:55:36,777 - INFO -   W[7]F: 1 sequences from patterns: xxxxWxxxxxxxFxxx(1)
+2025-12-11 04:55:36,778 - INFO -   Consolidating motifs...
+2025-12-11 04:55:36,778 - INFO - Consolidated 4 motifs into 4 (merged 0 children)
+2025-12-11 04:55:36,779 - INFO - Exporting sequences for 4 motifs to test_output_minimal/p70/motif_sequences
+2025-12-11 04:55:36,779 - INFO - Exported sequences to 27 files
+2025-12-11 04:55:36,780 - INFO - Exported 62 sequences with motifs to test_output_minimal/p70/sequences_with_motifs_position_independent_p70_consolidated.csv
+2025-12-11 04:55:36,780 - INFO -   Building length-stratified PSSMs from assignments...
+2025-12-11 04:55:36,780 - INFO - Building PSSMs from motif assignments for 4 motifs...
+2025-12-11 04:55:36,780 - INFO - Processing motif W[1]W with 41 sequences
+2025-12-11 04:55:36,780 - INFO - Found 1 different loop length combinations:
+2025-12-11 04:55:36,780 - INFO -   8x2: 41 sequences
+DEBUG: Processing length combination: 8x2
+DEBUG: Number of sequences in group: 41
+DEBUG: Expected sequence length: 15
+DEBUG: PSSM matrix shape: (15, 20)
+DEBUG: First few sequence lengths: [15, 15, 15, 15, 15]
+DEBUG: Processing sequence of length 15: 'ACGHWYWDEYCFMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=G, seq_length=15
+DEBUG: pos=3, aa=H, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=D, seq_length=15
+DEBUG: pos=8, aa=E, seq_length=15
+DEBUG: pos=9, aa=Y, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=F, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACQEWYWRQRCEFCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Q, seq_length=15
+DEBUG: pos=3, aa=E, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=R, seq_length=15
+DEBUG: pos=8, aa=Q, seq_length=15
+DEBUG: pos=9, aa=R, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=E, seq_length=15
+DEBUG: pos=12, aa=F, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACLSWYWPFLCTRCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=L, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=P, seq_length=15
+DEBUG: pos=8, aa=F, seq_length=15
+DEBUG: pos=9, aa=L, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=T, seq_length=15
+DEBUG: pos=12, aa=R, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACENWYWIPECMLCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=E, seq_length=15
+DEBUG: pos=3, aa=N, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=I, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=E, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=M, seq_length=15
+DEBUG: pos=12, aa=L, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACAYWYWLTHCRMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=A, seq_length=15
+DEBUG: pos=3, aa=Y, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=L, seq_length=15
+DEBUG: pos=8, aa=T, seq_length=15
+DEBUG: pos=9, aa=H, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=R, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACGSWYWHSTCQRCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=G, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=H, seq_length=15
+DEBUG: pos=8, aa=S, seq_length=15
+DEBUG: pos=9, aa=T, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=R, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACRHWYWKHDCHYCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=R, seq_length=15
+DEBUG: pos=3, aa=H, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=K, seq_length=15
+DEBUG: pos=8, aa=H, seq_length=15
+DEBUG: pos=9, aa=D, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=H, seq_length=15
+DEBUG: pos=12, aa=Y, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACEGWYWKNQCPPCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=E, seq_length=15
+DEBUG: pos=3, aa=G, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=K, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=P, seq_length=15
+DEBUG: pos=12, aa=P, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACAKWYWEVKCPNCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=A, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=E, seq_length=15
+DEBUG: pos=8, aa=V, seq_length=15
+DEBUG: pos=9, aa=K, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=P, seq_length=15
+DEBUG: pos=12, aa=N, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACIHWYWLGWCTNCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=I, seq_length=15
+DEBUG: pos=3, aa=H, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=L, seq_length=15
+DEBUG: pos=8, aa=G, seq_length=15
+DEBUG: pos=9, aa=W, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=T, seq_length=15
+DEBUG: pos=12, aa=N, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACTKWYWYSLCQQCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=T, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Y, seq_length=15
+DEBUG: pos=8, aa=S, seq_length=15
+DEBUG: pos=9, aa=L, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=Q, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACKTWYWMNNCEYCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=K, seq_length=15
+DEBUG: pos=3, aa=T, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=M, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=N, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=E, seq_length=15
+DEBUG: pos=12, aa=Y, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACDLWYWQHRCHVCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=D, seq_length=15
+DEBUG: pos=3, aa=L, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Q, seq_length=15
+DEBUG: pos=8, aa=H, seq_length=15
+DEBUG: pos=9, aa=R, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=H, seq_length=15
+DEBUG: pos=12, aa=V, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACYRWYWLRSCSNCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Y, seq_length=15
+DEBUG: pos=3, aa=R, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=L, seq_length=15
+DEBUG: pos=8, aa=R, seq_length=15
+DEBUG: pos=9, aa=S, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=S, seq_length=15
+DEBUG: pos=12, aa=N, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACVHWYWPRPCMRCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=V, seq_length=15
+DEBUG: pos=3, aa=H, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=P, seq_length=15
+DEBUG: pos=8, aa=R, seq_length=15
+DEBUG: pos=9, aa=P, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=M, seq_length=15
+DEBUG: pos=12, aa=R, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACMEWYWQPPCIPCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=M, seq_length=15
+DEBUG: pos=3, aa=E, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Q, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=P, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=I, seq_length=15
+DEBUG: pos=12, aa=P, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACAFWYWNIACHQCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=A, seq_length=15
+DEBUG: pos=3, aa=F, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=N, seq_length=15
+DEBUG: pos=8, aa=I, seq_length=15
+DEBUG: pos=9, aa=A, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=H, seq_length=15
+DEBUG: pos=12, aa=Q, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACWLWYWWKICIDCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=W, seq_length=15
+DEBUG: pos=3, aa=L, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=W, seq_length=15
+DEBUG: pos=8, aa=K, seq_length=15
+DEBUG: pos=9, aa=I, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=I, seq_length=15
+DEBUG: pos=12, aa=D, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACVKWYWYNVCDVCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=V, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Y, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=V, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=D, seq_length=15
+DEBUG: pos=12, aa=V, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACVRWYWHGWCQDCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=V, seq_length=15
+DEBUG: pos=3, aa=R, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=H, seq_length=15
+DEBUG: pos=8, aa=G, seq_length=15
+DEBUG: pos=9, aa=W, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=D, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACNKWYWSDQCLPCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=N, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=S, seq_length=15
+DEBUG: pos=8, aa=D, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=L, seq_length=15
+DEBUG: pos=12, aa=P, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACPSWYWFGRCFGCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=P, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=F, seq_length=15
+DEBUG: pos=8, aa=G, seq_length=15
+DEBUG: pos=9, aa=R, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=F, seq_length=15
+DEBUG: pos=12, aa=G, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACAYWYWWTECRWCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=A, seq_length=15
+DEBUG: pos=3, aa=Y, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=W, seq_length=15
+DEBUG: pos=8, aa=T, seq_length=15
+DEBUG: pos=9, aa=E, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=R, seq_length=15
+DEBUG: pos=12, aa=W, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACQYWYWWEFCHYCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Q, seq_length=15
+DEBUG: pos=3, aa=Y, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=W, seq_length=15
+DEBUG: pos=8, aa=E, seq_length=15
+DEBUG: pos=9, aa=F, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=H, seq_length=15
+DEBUG: pos=12, aa=Y, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACMTWYWIRHCVKCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=M, seq_length=15
+DEBUG: pos=3, aa=T, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=I, seq_length=15
+DEBUG: pos=8, aa=R, seq_length=15
+DEBUG: pos=9, aa=H, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=V, seq_length=15
+DEBUG: pos=12, aa=K, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACRNWYWKEVCNSCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=R, seq_length=15
+DEBUG: pos=3, aa=N, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=K, seq_length=15
+DEBUG: pos=8, aa=E, seq_length=15
+DEBUG: pos=9, aa=V, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=N, seq_length=15
+DEBUG: pos=12, aa=S, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACHAWYWWDQCTGCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=H, seq_length=15
+DEBUG: pos=3, aa=A, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=W, seq_length=15
+DEBUG: pos=8, aa=D, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=T, seq_length=15
+DEBUG: pos=12, aa=G, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACFSWYWLMECRECA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=F, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=L, seq_length=15
+DEBUG: pos=8, aa=M, seq_length=15
+DEBUG: pos=9, aa=E, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=R, seq_length=15
+DEBUG: pos=12, aa=E, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACYSWYWMFYCIKCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Y, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=M, seq_length=15
+DEBUG: pos=8, aa=F, seq_length=15
+DEBUG: pos=9, aa=Y, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=I, seq_length=15
+DEBUG: pos=12, aa=K, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACKQWYWPSDCMSCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=K, seq_length=15
+DEBUG: pos=3, aa=Q, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=P, seq_length=15
+DEBUG: pos=8, aa=S, seq_length=15
+DEBUG: pos=9, aa=D, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=M, seq_length=15
+DEBUG: pos=12, aa=S, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACHMWYWDPLCQFCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=H, seq_length=15
+DEBUG: pos=3, aa=M, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=D, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=L, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=F, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACVFWYWTPICPVCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=V, seq_length=15
+DEBUG: pos=3, aa=F, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=T, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=I, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=P, seq_length=15
+DEBUG: pos=12, aa=V, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACVWWYWAPFCKECA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=V, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=A, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=F, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=K, seq_length=15
+DEBUG: pos=12, aa=E, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACNSWYWKSKCAGCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=N, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=K, seq_length=15
+DEBUG: pos=8, aa=S, seq_length=15
+DEBUG: pos=9, aa=K, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=A, seq_length=15
+DEBUG: pos=12, aa=G, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACHKWYWQPACYKCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=H, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Q, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=A, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Y, seq_length=15
+DEBUG: pos=12, aa=K, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACASWYWSNICDVCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=A, seq_length=15
+DEBUG: pos=3, aa=S, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=S, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=I, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=D, seq_length=15
+DEBUG: pos=12, aa=V, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACYNWYWNNKCEMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Y, seq_length=15
+DEBUG: pos=3, aa=N, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=N, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=K, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=E, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACSGWYWPEQCNDCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=S, seq_length=15
+DEBUG: pos=3, aa=G, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=P, seq_length=15
+DEBUG: pos=8, aa=E, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=N, seq_length=15
+DEBUG: pos=12, aa=D, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACLKWYWEWICQKCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=L, seq_length=15
+DEBUG: pos=3, aa=K, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=E, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=I, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=K, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACWTWYWESNCWWCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=W, seq_length=15
+DEBUG: pos=3, aa=T, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=E, seq_length=15
+DEBUG: pos=8, aa=S, seq_length=15
+DEBUG: pos=9, aa=N, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=W, seq_length=15
+DEBUG: pos=12, aa=W, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACWMWYWTPKCVHCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=W, seq_length=15
+DEBUG: pos=3, aa=M, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=T, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=K, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=V, seq_length=15
+DEBUG: pos=12, aa=H, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+2025-12-11 04:55:36,782 - INFO - Built 1 length-stratified PSSMs
+2025-12-11 04:55:37,166 - INFO - Created logo plot: W1W_8x2_logo.png
+2025-12-11 04:55:38,531 - INFO - Created detailed PSSM plot: W1W_8x2_detailed_pssm.png
+2025-12-11 04:55:38,531 - INFO - Processing motif WW with 9 sequences
+2025-12-11 04:55:38,531 - INFO - Found 2 different loop length combinations:
+2025-12-11 04:55:38,531 - INFO -   8x2: 7 sequences
+2025-12-11 04:55:38,531 - INFO -   8x3: 2 sequences
+DEBUG: Processing length combination: 8x2
+DEBUG: Number of sequences in group: 7
+DEBUG: Expected sequence length: 15
+DEBUG: PSSM matrix shape: (15, 20)
+DEBUG: First few sequence lengths: [15, 15, 15, 15, 15]
+DEBUG: Processing sequence of length 15: 'ACSWWYWMNVCSGCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=S, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=M, seq_length=15
+DEBUG: pos=8, aa=N, seq_length=15
+DEBUG: pos=9, aa=V, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=S, seq_length=15
+DEBUG: pos=12, aa=G, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACEWWYWPEECHHCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=E, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=P, seq_length=15
+DEBUG: pos=8, aa=E, seq_length=15
+DEBUG: pos=9, aa=E, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=H, seq_length=15
+DEBUG: pos=12, aa=H, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACPWWYWSQACEECA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=P, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=S, seq_length=15
+DEBUG: pos=8, aa=Q, seq_length=15
+DEBUG: pos=9, aa=A, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=E, seq_length=15
+DEBUG: pos=12, aa=E, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACSWWYWVHSCKMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=S, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=V, seq_length=15
+DEBUG: pos=8, aa=H, seq_length=15
+DEBUG: pos=9, aa=S, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=K, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACYWWYWWHNCTPCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=Y, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=W, seq_length=15
+DEBUG: pos=8, aa=H, seq_length=15
+DEBUG: pos=9, aa=N, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=T, seq_length=15
+DEBUG: pos=12, aa=P, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACTWWYWAPGCYTCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=T, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=A, seq_length=15
+DEBUG: pos=8, aa=P, seq_length=15
+DEBUG: pos=9, aa=G, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Y, seq_length=15
+DEBUG: pos=12, aa=T, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACTWWYWYDQCRSCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=T, seq_length=15
+DEBUG: pos=3, aa=W, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Y, seq_length=15
+DEBUG: pos=8, aa=D, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=R, seq_length=15
+DEBUG: pos=12, aa=S, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+2025-12-11 04:55:38,532 - INFO - Skipping 8x3: only 2 sequences (need 5)
+2025-12-11 04:55:38,532 - INFO - Built 1 length-stratified PSSMs
+2025-12-11 04:55:39,030 - INFO - Created logo plot: WW_8x2_logo.png
+2025-12-11 04:55:40,456 - INFO - Created detailed PSSM plot: WW_8x2_detailed_pssm.png
+2025-12-11 04:55:40,456 - INFO - Processing motif W[3]W with 7 sequences
+2025-12-11 04:55:40,456 - INFO - Found 1 different loop length combinations:
+2025-12-11 04:55:40,456 - INFO -   8x2: 7 sequences
+DEBUG: Processing length combination: 8x2
+DEBUG: Number of sequences in group: 7
+DEBUG: Expected sequence length: 15
+DEBUG: PSSM matrix shape: (15, 20)
+DEBUG: First few sequence lengths: [15, 15, 15, 15, 15]
+DEBUG: Processing sequence of length 15: 'ACLDWYWYWECFMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=L, seq_length=15
+DEBUG: pos=3, aa=D, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Y, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=E, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=F, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACRMWYWLWNCVRCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=R, seq_length=15
+DEBUG: pos=3, aa=M, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=L, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=N, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=V, seq_length=15
+DEBUG: pos=12, aa=R, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACKTWYWMWKCPACA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=K, seq_length=15
+DEBUG: pos=3, aa=T, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=M, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=K, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=P, seq_length=15
+DEBUG: pos=12, aa=A, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACWTWYWRWQCIMCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=W, seq_length=15
+DEBUG: pos=3, aa=T, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=R, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=Q, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=I, seq_length=15
+DEBUG: pos=12, aa=M, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACMQWYWYWRCQFCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=M, seq_length=15
+DEBUG: pos=3, aa=Q, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Y, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=R, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=Q, seq_length=15
+DEBUG: pos=12, aa=F, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACLAWYWQWICTFCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=L, seq_length=15
+DEBUG: pos=3, aa=A, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=Q, seq_length=15
+DEBUG: pos=8, aa=W, seq_length=15
+DEBUG: pos=9, aa=I, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=T, seq_length=15
+DEBUG: pos=12, aa=F, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+DEBUG: Processing sequence of length 15: 'ACWPWYWEAVCRPCA'
+DEBUG: pos=0, aa=A, seq_length=15
+DEBUG: pos=1, aa=C, seq_length=15
+DEBUG: pos=2, aa=W, seq_length=15
+DEBUG: pos=3, aa=P, seq_length=15
+DEBUG: pos=4, aa=W, seq_length=15
+DEBUG: pos=5, aa=Y, seq_length=15
+DEBUG: pos=6, aa=W, seq_length=15
+DEBUG: pos=7, aa=E, seq_length=15
+DEBUG: pos=8, aa=A, seq_length=15
+DEBUG: pos=9, aa=V, seq_length=15
+DEBUG: pos=10, aa=C, seq_length=15
+DEBUG: pos=11, aa=R, seq_length=15
+DEBUG: pos=12, aa=P, seq_length=15
+DEBUG: pos=13, aa=C, seq_length=15
+DEBUG: pos=14, aa=A, seq_length=15
+2025-12-11 04:55:40,457 - INFO - Built 1 length-stratified PSSMs
+2025-12-11 04:55:40,945 - INFO - Created logo plot: W3W_8x2_logo.png
+2025-12-11 04:55:42,447 - INFO - Created detailed PSSM plot: W3W_8x2_detailed_pssm.png
+2025-12-11 04:55:42,447 - INFO - Processing motif W[7]W with 5 sequences
+2025-12-11 04:55:42,447 - INFO - Found 2 different loop length combinations:
+2025-12-11 04:55:42,447 - INFO -   8x2: 3 sequences
+2025-12-11 04:55:42,447 - INFO -   8x3: 2 sequences
+2025-12-11 04:55:42,447 - INFO - Skipping 8x2: only 3 sequences (need 5)
+2025-12-11 04:55:42,447 - INFO - Skipping 8x3: only 2 sequences (need 5)
+2025-12-11 04:55:42,447 - INFO - Built 0 length-stratified PSSMs
+2025-12-11 04:55:42,447 - WARNING - No valid length combinations for motif W[7]W
+2025-12-11 04:55:42,447 - INFO - PSSM building and visualization creation complete
+2025-12-11 04:55:42,448 - INFO -   Performing multi-label motif assignment...
+2025-12-11 04:55:42,448 - INFO - Scanning 250 sequences for 4 motifs...
+2025-12-11 04:55:42,453 - INFO -   Total sequences: 250
+2025-12-11 04:55:42,453 - INFO -   Assigned sequences: 108 (43.2%)
+2025-12-11 04:55:42,453 - INFO -   Unassigned sequences: 142
+2025-12-11 04:55:42,453 - INFO -   Sequences with multiple motifs: 32 (12.8%)
+2025-12-11 04:55:42,453 - INFO -   Average motifs per sequence: 0.58
+2025-12-11 04:55:42,454 - INFO -   Calculating motif co-occurrence...
+2025-12-11 04:55:42,454 - INFO - Calculating motif co-occurrence matrix (optimized)...
+2025-12-11 04:55:42,462 - INFO -   Total co-occurrences (above threshold): 42
+2025-12-11 04:55:42,462 - INFO -   Motif pairs with co-occurrence >= 2: 10
+2025-12-11 04:55:42,462 - INFO - Calculating motif association metrics (optimized)...
+2025-12-11 04:55:42,463 - INFO -   Found 5 motif pairs with co-occurrence
+2025-12-11 04:55:42,464 - INFO -   Average Jaccard similarity: 0.112
+2025-12-11 04:55:42,464 - INFO -   Top association: W[1]W <-> WW (15 shared sequences)
+2025-12-11 04:55:42,464 - INFO - Updating motif counts from assignment scan...
+2025-12-11 04:55:42,466 - INFO -   Attention-based assignments: 62
+2025-12-11 04:55:42,467 - INFO -   Scan-based assignments: 145
+2025-12-11 04:55:42,467 - INFO -   Newly discovered: 83 (133.9% increase)
+2025-12-11 04:55:42,467 - INFO -   Creating co-occurrence visualizations...
+2025-12-11 04:55:42,467 - INFO - Creating co-occurrence heatmap...
+2025-12-11 04:55:43,124 - INFO -   Saved heatmap to test_output_minimal/p70/visualizations/cooccurrence_heatmap_p70.png
+2025-12-11 04:55:43,124 - INFO - Creating co-occurrence network...
+2025-12-11 04:55:43,124 - INFO -   Filtering edges: min_weight=2, max_per_node=10
+2025-12-11 04:55:43,137 - INFO -   Added 4 nodes and 5 edges (filtered from 5)
+2025-12-11 04:55:43,137 - INFO -   Saved co-occurrence network to test_output_minimal/p70/motif_cooccurrence_network_p70.html
+2025-12-11 04:55:43,139 - INFO -   Saved multi-label assignments to test_output_minimal/p70/sequence_assignments_multilabel_p70.csv
+2025-12-11 04:55:43,140 - INFO -   Saved motif associations to test_output_minimal/p70/motif_associations_p70.csv
+2025-12-11 04:55:43,140 - INFO - Saved position-independent motifs to: test_output_minimal/p70/motifs_p70_consolidated.csv
+2025-12-11 04:55:43,140 - INFO -   Creating PSSM visualizations...
+2025-12-11 04:55:46,302 - INFO - Created logo plot comparison overview
+2025-12-11 04:55:46,302 - INFO - Created sequence logo plots for 3 motifs
+2025-12-11 04:55:47,728 - INFO - Created logo plot comparison overview
+2025-12-11 04:55:47,728 - INFO - Created length-stratified PSSM heatmaps AND logo plots for 3 motifs in test_output_minimal/p70
+2025-12-11 04:55:47,728 - INFO - 
+============================================================
+2025-12-11 04:55:47,728 - INFO - PROTEIN-ATTENTION ANALYSIS FOR PERCENTILE 70
+2025-12-11 04:55:47,729 - INFO - ============================================================
+🔍 Extracting protein-peptide cross-attention matrices...
+2025-12-11 04:55:47,729 - INFO - 🔍 Extracting protein-peptide cross-attention matrices...
+2025-12-11 04:55:47,729 - INFO - Processing batch 1/4
+2025-12-11 04:55:53,766 - INFO - Extracted 250 cross-attention matrices
+📊 Creating raw protein-peptide attention visualizations...
+2025-12-11 04:55:53,766 - INFO - 📊 Creating raw protein-peptide attention visualizations...
+2025-12-11 04:55:53,767 - INFO - Sequence 0 (ACLNKRGDGKCKIGCA): Vector size=300, shape=(300,)
+2025-12-11 04:55:53,767 - INFO - Sequence 1 (ACGHWYWDEYCFMCA): Vector size=300, shape=(300,)
+2025-12-11 04:55:53,767 - INFO - Sequence 2 (ACFAHRGDMACEQNCA): Vector size=300, shape=(300,)
+2025-12-11 04:55:53,767 - INFO - Raw protein attention statistics:
+2025-12-11 04:55:53,767 - INFO -   Shape: (250, 300)
+2025-12-11 04:55:53,768 - INFO -   Min: 0.704492
+2025-12-11 04:55:53,768 - INFO -   Max: 4.162440
+2025-12-11 04:55:53,768 - INFO -   Mean: 0.991344
+2025-12-11 04:55:53,768 - INFO -   Std: 0.278107
+2025-12-11 04:55:54,863 - INFO - Saved average attention plot: test_output_minimal/p70/protein_attention/protein_attention_average_all_peptides.png
+2025-12-11 04:55:56,222 - INFO - Saved top peptides heatmap: test_output_minimal/p70/protein_attention/protein_attention_heatmap_top_peptides.png
+2025-12-11 04:55:57,572 - INFO - Saved absolute attention heatmap: test_output_minimal/p70/protein_attention/protein_attention_heatmap_absolute.png
+2025-12-11 04:55:58,868 - INFO - Saved distribution plots: test_output_minimal/p70/protein_attention/protein_attention_distribution.png
+✅ Raw protein attention visualizations complete!
+   Average plot: protein_attention_average_all_peptides.png
+   Normalized heatmap: protein_attention_heatmap_top_peptides.png
+   Absolute heatmap: protein_attention_heatmap_absolute.png
+   Distribution: protein_attention_distribution.png
+📊 Aggregating protein attention by motif...
+2025-12-11 04:55:58,868 - INFO - 📊 Aggregating protein attention by motif...
+2025-12-11 04:55:58,868 - WARNING - No sequences assigned to motif W[1]W
+2025-12-11 04:55:58,868 - WARNING - No sequences assigned to motif WW
+2025-12-11 04:55:58,868 - WARNING - No sequences assigned to motif W[3]W
+2025-12-11 04:55:58,868 - WARNING - No sequences assigned to motif W[7]W
+2025-12-11 04:55:58,868 - WARNING - No motif-protein attention data for p70
+2025-12-11 04:55:58,868 - INFO -   Creating hierarchy visualizations...
+2025-12-11 04:55:58,872 - INFO - Loaded 4 unique motifs from sequences CSV
+2025-12-11 04:55:58,872 - INFO - Reconstructed hierarchy with 0 parent motifs
+[OK] Interactive parent-child network saved to test_output_minimal/p70/motif_network_interactive.html
+     Added 4 nodes and 0 edges
+2025-12-11 04:55:58,885 - INFO - Created network with 4 nodes and 0 edges
+[OK] Interactive sunburst saved to test_output_minimal/p70/motif_tree_interactive_sunburst.html
+[OK] Interactive treemap saved to test_output_minimal/p70/motif_tree_interactive_treemap.html
+2025-12-11 04:55:58,959 - INFO - Created tree visualizations with 4 motifs
+Interactive dashboard saved to test_output_minimal/p70/motif_dashboard.html
+Static summary saved to test_output_minimal/p70/motif_summary.png
+2025-12-11 04:56:00,463 - INFO - ✓ Percentile 70 complete: test_output_minimal/p70
+2025-12-11 04:56:00,463 - INFO - 
+============================================================
+2025-12-11 04:56:00,463 - INFO - PROCESSING PERCENTILE 75
+2025-12-11 04:56:00,463 - INFO - ============================================================
+2025-12-11 04:56:00,463 - INFO - 🔄 Discovering position-independent motifs with 75th percentile threshold
+2025-12-11 04:56:00,487 - INFO - Initial fixed-position patterns: 12
+2025-12-11 04:56:00,487 - INFO - After core motif grouping: 10
+2025-12-11 04:56:00,487 - INFO - Core motif examples:
+2025-12-11 04:56:00,487 - INFO -   L[8]I[1]V: 1 sequences from patterns: xxLxxxxxxxxIxVxx(1)
+2025-12-11 04:56:00,487 - INFO -   V[1]V: 2 sequences from patterns: xxVxVxxxxxxxxxxx(1), xxxxxxxVxVxxxxx(1)
+2025-12-11 04:56:00,487 - INFO -   V[1]F: 1 sequences from patterns: xxVxFxxxxxxxxxxx(1)
+2025-12-11 04:56:00,488 - INFO -   I[1]V: 1 sequences from patterns: xxxxxxxIxVxxxxx(1)
+2025-12-11 04:56:00,488 - INFO -   I[1]F: 1 sequences from patterns: xxxxxxxxxxxIxFxx(1)
+2025-12-11 04:56:00,488 - WARNING - No motifs found for p75
+2025-12-11 04:56:00,488 - INFO - 
+============================================================
+2025-12-11 04:56:00,488 - INFO - ALL PERCENTILES COMPLETE!
+2025-12-11 04:56:00,488 - INFO - ============================================================
